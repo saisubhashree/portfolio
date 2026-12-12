@@ -4,323 +4,435 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sai Subhashree — Computer Science Undergraduate</title>
-  <meta name="description" content="First-year BTech Computer Science Engineering student at KIIT exploring Python, C programming, and applied discrete mathematics." />
-  <link rel="canonical" href="https://saisubhashree.com/" />
+  <meta name="description" content="BTech Computer Science undergraduate at KIIT building foundations in Python, C, and discrete mathematics. Projects in cryptography and data structures, plus a live cipher playground." />
+  <meta name="author" content="Sai Subhashree" />
+  <link rel="canonical" href="https://saisubhashree.github.io/portfolio/" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://saisubhashree.github.io/portfolio/sitemap.xml" />
 
   <!-- Open Graph / Link Preview Metadata -->
   <meta property="og:title" content="Sai Subhashree — Computer Science Undergraduate" />
-  <meta property="og:description" content="Projects, education, and technical skills of Sai Subhashree." />
-  <meta property="og:url" content="https://saisubhashree.com/" />
+  <meta property="og:description" content="Projects in cryptography and data structures, plus a live cipher playground. BTech Computer Science student at KIIT." />
+  <meta property="og:url" content="https://saisubhashree.github.io/portfolio/" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sai Subhashree" />
+  <meta property="og:image" content="https://saisubhashree.github.io/portfolio/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sai Subhashree — Computer Science Undergraduate at KIIT" />
 
-  <style>
-    :root {
-      --bg: #ffffff;
-      --text: #111827;
-      --muted: #4b5563;
-      --border: #e5e7eb;
-      --accent: #2563eb;
-      --tag-bg: #f3f4f6;
-    }
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sai Subhashree — Computer Science Undergraduate" />
+  <meta name="twitter:description" content="Projects in cryptography and data structures, plus a live cipher playground." />
+  <meta name="twitter:image" content="https://saisubhashree.github.io/portfolio/og.png" />
+  <meta name="twitter:image:alt" content="Sai Subhashree — Computer Science Undergraduate at KIIT" />
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f172a;
-        --text: #f8fafc;
-        --muted: #94a3b8;
-        --border: #1e293b;
-        --accent: #60a5fa;
-        --tag-bg: #1e293b;
-      }
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 3rem 1.5rem;
-    }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    /* Header & Navigation */
-    header {
-      margin-bottom: 3.5rem;
-    }
-
-    h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 0.5rem;
-    }
-
-    .subtitle {
-      font-size: 1.1rem;
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-    }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      font-size: 0.95rem;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    /* Sections */
-    section {
-      margin-bottom: 3.5rem;
-    }
-
-    h2 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    /* Projects */
-    .project {
-      margin-bottom: 2rem;
-    }
-
-    .project-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .project-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-    }
-
-    .project-links {
-      font-size: 0.9rem;
-      display: flex;
-      gap: 0.75rem;
-    }
-
-    .project p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .tag {
-      background-color: var(--tag-bg);
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-    }
-
-    /* Education & Activities */
-    .entry {
-      margin-bottom: 1.5rem;
-    }
-
-    .entry-header {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      font-weight: 600;
-    }
-
-    .entry-date {
-      color: var(--muted);
-      font-weight: 400;
-      font-size: 0.9rem;
-    }
-
-    .entry-org {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 0.4rem;
-    }
-
-    ul.clean-list {
-      padding-left: 1.25rem;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    ul.clean-list li {
-      margin-bottom: 0.35rem;
-    }
-
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: 165px 1fr;
-      gap: 0.75rem 1rem;
-      font-size: 0.95rem;
-    }
-
-    .skill-category {
-      font-weight: 600;
-    }
-
-    .skill-list {
-      color: var(--muted);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    @media (max-width: 540px) {
-      .skills-grid {
-        grid-template-columns: 1fr;
-        gap: 0.25rem;
-      }
-      .skill-category {
-        margin-top: 0.5rem;
-      }
-    }
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sai Subhashree",
+    "url": "https://saisubhashree.github.io/portfolio/",
+    "email": "saisubhashree169@gmail.com",
+    "jobTitle": "Computer Science Undergraduate",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Kalinga Institute of Industrial Technology"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "Odisha",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://github.com/saisubhashree",
+      "https://www.linkedin.com/in/sai-subhashree-84a7a8376"
+    ],
+    "knowsAbout": [
+      "Python",
+      "C programming",
+      "Discrete mathematics",
+      "Classical cryptography",
+      "Data structures"
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="container">
-    <!-- Hero / Header -->
     <header>
+      <div class="topbar">
+        <a class="monogram" href="index.html" aria-label="Sai Subhashree — home">S</a>
+        <!-- Change or remove this if you are not currently looking. -->
+        <p class="availability"><span class="dot" aria-hidden="true"></span>Open to internships</p>
+      </div>
       <h1>Sai Subhashree</h1>
       <p class="subtitle">
-        First-year BTech Computer Science Engineering student at KIIT, exploring Python, C programming, and applied discrete mathematics.
+        I'm a BTech Computer Science student at KIIT building strong foundations in Python, C, and discrete mathematics. Right now I'm turning cryptography theory into working code.
       </p>
-      <nav class="links">
-        <a href="mailto:saisubhashree169@gmail.com">saisubhashree169@gmail.com</a>
-        <a href="https://github.com/saisubhashree" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/sai-subhashree-84a7a8376" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <nav class="links" aria-label="Contact and profiles">
+        <a href="mailto:saisubhashree169@gmail.com">Email</a>
+        <a href="https://github.com/saisubhashree" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/sai-subhashree-84a7a8376" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
       </nav>
     </header>
 
-    <!-- Projects -->
-    <section id="projects">
-      <h2>Projects</h2>
-
-      <article class="project">
-        <div class="project-header">
-          <span class="project-title">Classical Cryptography &amp; Text Encryption Tool</span>
-          <div class="project-links">
-            <a href="https://github.com/saisubhashree" target="_blank" rel="noopener">GitHub</a>
+    <main id="main">
+      <!-- Now -->
+      <section id="now">
+        <h2 class="section-title">Now</h2>
+        <p class="now-meta">Updated December 2026</p>
+        <dl class="now-list">
+          <div class="now-row">
+            <dt>Latest</dt>
+            <dd>A <strong>live cipher playground</strong> and a written case study for my cryptography project.</dd>
           </div>
-        </div>
-        <p>
-          Developed a beginner-friendly Python text encryption project applying Discrete Mathematics concepts including matrices, permutations, and modular arithmetic. Implemented classic ciphers—Shift, Hill, Vigenère, Permutation, Substitution, and Affine—to explore how different cryptographic methods operate in practice.
+          <div class="now-row">
+            <dt>Learning</dt>
+            <dd>Data structures and algorithms, with more C practice alongside Python.</dd>
+          </div>
+          <div class="now-row">
+            <dt>Looking for</dt>
+            <dd>A first internship or open-source project where I can contribute and learn from working engineers.</dd>
+          </div>
+          <div class="now-row">
+            <dt>Off-screen</dt>
+            <dd>Reading, painting, music, dance, team sports, and cooking.</dd>
+          </div>
+        </dl>
+        <p class="ask">
+          Ask me about
+          <span class="tag">classical ciphers</span>
+          <span class="tag">discrete math</span>
+          <span class="tag">C data structures</span>
+          <span class="tag">public speaking</span>
         </p>
-        <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">Discrete Mathematics</span>
-          <span class="tag">Cryptography</span>
-          <span class="tag">Linear Algebra</span>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <h2 class="section-title">Selected projects</h2>
+
+        <article class="project">
+          <div class="project-header">
+            <h3 class="project-title"><a href="cryptography.html">Classical Cryptography &amp; Text Encryption Tool</a></h3>
+            <div class="project-links">
+              <a href="cryptography.html">Case study →</a>
+            </div>
+          </div>
+          <p>
+            A Python toolkit for six classical ciphers — Shift, Affine, Substitution, Permutation, Vigenère, and Hill — built to make the discrete math underneath encryption concrete. I wrote it to see how matrices, modular arithmetic, and permutations behave in real code.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Discrete Mathematics</span>
+            <span class="tag">Cryptography</span>
+            <span class="tag">Linear Algebra</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://github.com/saisubhashree/Ticket-Management-System" target="_blank" rel="noopener">Ticket Booking Management System</a></h3>
+            <div class="project-links">
+              <a href="https://github.com/saisubhashree/Ticket-Management-System" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+          <p>
+            A menu-driven C application that books and cancels seats, keeps a FIFO waiting list in a circular queue, and restores cancellations from a LIFO stack. It manages 20 seats, 15 waitlisted passengers, and a 500-entry booking history.
+          </p>
+          <div class="tags">
+            <span class="tag">C</span>
+            <span class="tag">Arrays</span>
+            <span class="tag">Circular Queue</span>
+            <span class="tag">Stack</span>
+          </div>
+        </article>
+
+        <p class="more-link">
+          <a href="https://github.com/saisubhashree" target="_blank" rel="noopener">More experiments on GitHub ↗</a>
+        </p>
+
+        <!-- To add a project, copy this block:
+        <article class="project">
+          <div class="project-header">
+            <h3 class="project-title"><a href="REPO_URL">Project name</a></h3>
+            <div class="project-links">
+              <a href="REPO_URL">GitHub ↗</a>
+            </div>
+          </div>
+          <p>What it does, how it works, and one concrete result.</p>
+          <div class="tags">
+            <span class="tag">Language</span>
+            <span class="tag">Concept</span>
+          </div>
+        </article>
+        -->
+      </section>
+
+      <!-- Cipher playground -->
+      <section id="playground">
+        <h2 class="section-title">Cipher playground</h2>
+        <p class="playground-intro">
+          Two of the six ciphers from the project, running in your browser. Type a message and shift it.
+        </p>
+
+        <div class="cipher-card">
+          <div class="cipher-controls">
+            <div class="field">
+              <label for="cipher-mode">Cipher</label>
+              <select id="cipher-mode">
+                <option value="caesar">Shift (Caesar)</option>
+                <option value="vigenere">Vigenère</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="cipher-direction">Direction</label>
+              <select id="cipher-direction">
+                <option value="encrypt">Encrypt</option>
+                <option value="decrypt">Decrypt</option>
+              </select>
+            </div>
+
+            <div class="field" id="caesar-field">
+              <label for="caesar-shift">Shift <output id="shift-value" for="caesar-shift">3</output></label>
+              <input id="caesar-shift" type="range" min="1" max="25" value="3" />
+            </div>
+
+            <div class="field" id="vigenere-field" hidden>
+              <label for="vigenere-key">Keyword</label>
+              <input id="vigenere-key" type="text" value="key" autocomplete="off" autocapitalize="none" spellcheck="false" />
+            </div>
+          </div>
+
+          <div class="io-grid">
+            <div class="io-field">
+              <label for="cipher-input" id="input-label">Plaintext</label>
+              <textarea id="cipher-input" rows="4" spellcheck="false">Meet me at the library.</textarea>
+            </div>
+
+            <div class="io-field">
+              <label for="cipher-output" id="output-label">Ciphertext</label>
+              <div class="output-wrap">
+                <output id="cipher-output" class="cipher-output" for="cipher-input" aria-live="polite" data-placeholder="Your ciphertext appears here."></output>
+                <button id="copy-btn" class="copy-btn" type="button">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-actions">
+            <button id="reverse-btn" class="text-btn" type="button" title="Use the output as input and flip direction" aria-label="Reverse: use the output as input and flip direction">Reverse ⇄</button>
+          </div>
+
+          <p class="hint">
+            Only letters are changed — spaces, punctuation, and case stay intact. Everything runs locally; nothing is sent anywhere.
+          </p>
+          <noscript>
+            <p class="hint">Enable JavaScript to try the cipher demo.</p>
+          </noscript>
         </div>
-      </article>
-    </section>
+      </section>
 
-    <!-- Education -->
-    <section id="education">
-      <h2>Education</h2>
+      <!-- Education -->
+      <section id="education">
+        <h2 class="section-title">Education</h2>
 
-      <div class="entry">
-        <div class="entry-header">
-          <span>BTech in Computer Science Engineering</span>
-          <span class="entry-date">July 2025 – April 2029</span>
+        <div class="entry">
+          <div class="entry-header">
+            <span>BTech in Computer Science Engineering</span>
+            <span class="entry-date">July 2025 – April 2029</span>
+          </div>
+          <div class="entry-org">Kalinga Institute of Industrial Technology (KIIT) · Odisha</div>
+          <p class="entry-detail">Relevant coursework: Discrete Mathematics and Programming in C.</p>
         </div>
-        <div class="entry-org">Kalinga Institute of Industrial Technology (KIIT) · Odisha</div>
-      </div>
 
-      <div class="entry">
-        <div class="entry-header">
-          <span>Intermediate (CBSE)</span>
-          <span class="entry-date">March 2023 – March 2025</span>
+        <div class="entry">
+          <div class="entry-header">
+            <span>Intermediate (CBSE)</span>
+            <span class="entry-date">March 2023 – March 2025</span>
+          </div>
+          <div class="entry-org">ODM Public School</div>
         </div>
-        <div class="entry-org">ODM Public School</div>
-      </div>
 
-      <div class="entry">
-        <div class="entry-header">
-          <span>Matriculation (CBSE)</span>
-          <span class="entry-date">2011 – 2023</span>
+        <div class="entry">
+          <div class="entry-header">
+            <span>Matriculation (CBSE)</span>
+            <span class="entry-date">2011 – 2023</span>
+          </div>
+          <div class="entry-org">D.A.V. Public School, Chandrasekharpur</div>
         </div>
-        <div class="entry-org">D.A.V. Public School, Chandrasekharpur</div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Technical & Interpersonal Skills -->
-    <section id="skills">
-      <h2>Skills &amp; Languages</h2>
-      <div class="skills-grid">
-        <div class="skill-category">Programming</div>
-        <div class="skill-list">Python (Syntax &amp; Scripting), C Programming</div>
+      <!-- Skills -->
+      <section id="skills">
+        <h2 class="section-title">Skills &amp; languages</h2>
+        <div class="skills-grid">
+          <div class="skill-category">Programming</div>
+          <div class="skill-list">Python, C</div>
 
-        <div class="skill-category">Tools &amp; Design</div>
-        <div class="skill-list">Canva &amp; Graphic Design, MS Word, Excel, PowerPoint, Google Slides</div>
+          <div class="skill-category">Web</div>
+          <div class="skill-list">HTML &amp; CSS — hand-coded this site</div>
 
-        <div class="skill-category">Core Strengths</div>
-        <div class="skill-list">Public Speaking, Communication, Teamwork &amp; Collaboration, Organization, Time Management</div>
+          <div class="skill-category">Foundations</div>
+          <div class="skill-list">Discrete mathematics, data structures (arrays, stacks, queues), classical cryptography</div>
 
-        <div class="skill-category">Languages</div>
-        <div class="skill-list">English (Full Professional Proficiency), Hindi (Professional Working Proficiency)</div>
-      </div>
-    </section>
+          <div class="skill-category">Tools</div>
+          <div class="skill-list">Git &amp; GitHub, GCC, Canva, Microsoft Office</div>
 
-    <!-- Leadership, Volunteering & Activities -->
-    <section id="activities">
-      <h2>Leadership &amp; Activities</h2>
-      <ul class="clean-list">
-        <li><strong>Exhibition Project Presentation:</strong> Earned a winning title for project presentation and demonstration.</li>
-        <li><strong>Public Speaking &amp; Debate:</strong> Active participant in debating events, speech competitions, storytelling events, and school assembly addresses.</li>
-        <li><strong>Volunteering:</strong> Served as a volunteer with Scouts &amp; Guides.</li>
-        <li><strong>Interests:</strong> Reading, painting, music, dance &amp; fitness, team sports, and culinary exploration.</li>
-      </ul>
-    </section>
+          <div class="skill-category">Communication</div>
+          <div class="skill-list">Public speaking, debate, teamwork</div>
+
+          <div class="skill-category">Languages</div>
+          <div class="skill-list">English (full professional), Hindi (professional working)</div>
+        </div>
+      </section>
+
+      <!-- Leadership -->
+      <section id="activities">
+        <h2 class="section-title">Activities &amp; awards</h2>
+        <ul class="clean-list">
+          <!-- Add the event and award name here when you have them. -->
+          <li><strong>Exhibition project presentation:</strong> won a project presentation and demonstration award.</li>
+          <li><strong>Public speaking &amp; debate:</strong> active participant in debating events, speech competitions, storytelling events, and school assembly addresses.</li>
+          <li><strong>Volunteering:</strong> served as a volunteer with Scouts &amp; Guides.</li>
+        </ul>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="contact-lede">
+          I'm open to internships, open-source contributions, and conversations about cryptography or making math tangible through code. Email is the fastest way to reach me.
+        </p>
+        <p class="contact-email"><a href="mailto:saisubhashree169@gmail.com">saisubhashree169@gmail.com</a></p>
+      </section>
+    </main>
 
     <footer>
-      <span>Sai Subhashree · Odisha, India</span>
-      <span>saisubhashree.com</span>
+      <span>© 2026 Sai Subhashree · Odisha, India</span>
+      <span>Built by hand with HTML, CSS &amp; a little JavaScript.</span>
     </footer>
   </div>
+
+  <script>
+    (() => {
+      const mode = document.getElementById("cipher-mode");
+      const direction = document.getElementById("cipher-direction");
+      const caesarField = document.getElementById("caesar-field");
+      const vigenereField = document.getElementById("vigenere-field");
+      const shift = document.getElementById("caesar-shift");
+      const shiftValue = document.getElementById("shift-value");
+      const key = document.getElementById("vigenere-key");
+      const input = document.getElementById("cipher-input");
+      const output = document.getElementById("cipher-output");
+      const inputLabel = document.getElementById("input-label");
+      const outputLabel = document.getElementById("output-label");
+      const copyBtn = document.getElementById("copy-btn");
+      const reverseBtn = document.getElementById("reverse-btn");
+
+      const shiftCode = (code, amount, base) =>
+        String.fromCharCode((((code - base + amount) % 26) + 26) % 26 + base);
+
+      function caesar(text, amount) {
+        return Array.from(text, (ch) => {
+          const code = ch.charCodeAt(0);
+          if (code >= 65 && code <= 90) return shiftCode(code, amount, 65);
+          if (code >= 97 && code <= 122) return shiftCode(code, amount, 97);
+          return ch;
+        }).join("");
+      }
+
+      function vigenere(text, keyword, decrypt) {
+        const letters = keyword.toUpperCase().replace(/[^A-Z]/g, "");
+        if (!letters) return text;
+
+        let index = 0;
+        return Array.from(text, (ch) => {
+          const code = ch.charCodeAt(0);
+          const base = code >= 65 && code <= 90 ? 65 : code >= 97 && code <= 122 ? 97 : null;
+          if (base === null) return ch;
+
+          const k = letters.charCodeAt(index % letters.length) - 65;
+          index += 1;
+          return shiftCode(code, decrypt ? -k : k, base);
+        }).join("");
+      }
+
+      function render() {
+        const decrypt = direction.value === "decrypt";
+        const result =
+          mode.value === "caesar"
+            ? caesar(input.value, decrypt ? -Number(shift.value) : Number(shift.value))
+            : vigenere(input.value, key.value, decrypt);
+
+        output.textContent = result;
+        inputLabel.textContent = decrypt ? "Ciphertext" : "Plaintext";
+        outputLabel.textContent = decrypt ? "Plaintext" : "Ciphertext";
+        output.dataset.placeholder = decrypt
+          ? "Your plaintext appears here."
+          : "Your ciphertext appears here.";
+      }
+
+      function syncControls() {
+        const isCaesar = mode.value === "caesar";
+        caesarField.hidden = !isCaesar;
+        vigenereField.hidden = isCaesar;
+        render();
+      }
+
+      mode.addEventListener("change", syncControls);
+      direction.addEventListener("change", render);
+      shift.addEventListener("input", () => {
+        shiftValue.textContent = shift.value;
+        render();
+      });
+      key.addEventListener("input", render);
+      input.addEventListener("input", render);
+
+      copyBtn.addEventListener("click", async () => {
+        const text = output.textContent;
+        if (!text) return;
+
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(output);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          document.execCommand("copy");
+          selection.removeAllRanges();
+        }
+
+        copyBtn.textContent = "Copied";
+        window.setTimeout(() => {
+          copyBtn.textContent = "Copy";
+        }, 1500);
+      });
+
+      reverseBtn.addEventListener("click", () => {
+        const current = output.textContent;
+        if (!current) return;
+
+        input.value = current;
+        direction.value = direction.value === "encrypt" ? "decrypt" : "encrypt";
+        render();
+        input.focus();
+      });
+
+      shiftValue.textContent = shift.value;
+      syncControls();
+    })();
+  </script>
 </body>
 </html>

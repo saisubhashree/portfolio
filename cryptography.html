@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cryptography Toolkit — Case Study — Sai Subhashree</title>
+  <meta name="description" content="How I built a Python toolkit for six classical ciphers, and what the Hill cipher taught me about matrices, modular arithmetic, and invertible keys." />
+  <meta name="author" content="Sai Subhashree" />
+  <link rel="canonical" href="https://saisubhashree.github.io/portfolio/cryptography.html" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://saisubhashree.github.io/portfolio/sitemap.xml" />
+
+  <meta property="og:title" content="Classical Cryptography Toolkit — Case Study" />
+  <meta property="og:description" content="Six classical ciphers in Python, and the discrete math behind them." />
+  <meta property="og:url" content="https://saisubhashree.github.io/portfolio/cryptography.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Sai Subhashree" />
+  <meta property="og:image" content="https://saisubhashree.github.io/portfolio/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sai Subhashree — Computer Science Undergraduate at KIIT" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Classical Cryptography Toolkit — Case Study" />
+  <meta name="twitter:description" content="Six classical ciphers in Python, and the discrete math behind them." />
+  <meta name="twitter:image" content="https://saisubhashree.github.io/portfolio/og.png" />
+  <meta name="twitter:image:alt" content="Sai Subhashree — Computer Science Undergraduate at KIIT" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="container article">
+    <a class="back" href="index.html">← Sai Subhashree</a>
+
+    <main id="main">
+      <header>
+        <h1>Classical Cryptography &amp; Text Encryption Tool</h1>
+        <p class="lede">
+          A Python toolkit for six classical ciphers, built to turn discrete mathematics into something I could run, break, and explain.
+        </p>
+        <div class="meta">
+          <span>Python</span>
+          <span>·</span>
+          <span>Solo project</span>
+          <span>·</span>
+          <span>Discrete mathematics</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Cryptography</span>
+          <span class="tag">Discrete Mathematics</span>
+          <span class="tag">Linear Algebra</span>
+        </div>
+      </header>
+
+      <section>
+        <h2>Overview</h2>
+        <p>
+          Classical ciphers are usually taught as history. I wanted to treat them as a working lab for the discrete math in my coursework: modular arithmetic, matrices, permutations, and inverses. The result is a Python toolkit that encrypts and decrypts text with six ciphers.
+        </p>
+        <p>
+          The goal was never secure encryption. It was to make abstract operations concrete — to see why a Hill cipher needs an invertible matrix, or why a Vigenère cipher frustrates the frequency analysis that breaks a simple substitution.
+        </p>
+        <p class="note">
+          These are historical ciphers, not modern encryption. The project is a learning tool; none of it should be used to protect real data.
+        </p>
+      </section>
+
+      <section>
+        <h2>What it does</h2>
+        <dl class="cipher-list">
+          <div>
+            <dt>Shift (Caesar)</dt>
+            <dd>Moves every letter by a fixed offset. With only 25 possible keys, it can be brute-forced by hand.</dd>
+          </div>
+          <div>
+            <dt>Affine</dt>
+            <dd>Applies <code>(ax + b) mod 26</code>, turning the key into a linear function.</dd>
+          </div>
+          <div>
+            <dt>Substitution</dt>
+            <dd>Maps each letter to an arbitrary partner letter. Letter frequencies survive, which is exactly why frequency analysis still breaks it.</dd>
+          </div>
+          <div>
+            <dt>Permutation</dt>
+            <dd>Rearranges letters within fixed-size blocks without changing the letters themselves.</dd>
+          </div>
+          <div>
+            <dt>Vigenère</dt>
+            <dd>Uses a repeating keyword so the same plaintext letter encrypts differently at different positions.</dd>
+          </div>
+          <div>
+            <dt>Hill</dt>
+            <dd>Multiplies blocks of letters by an invertible matrix modulo 26, mixing several letters at once.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>The math, concretely</h2>
+        <p>
+          The Hill cipher treats a block of letters as a vector of numbers and multiplies it by a key matrix. Here is <strong>“HE”</strong> with the classic 2×2 key:
+        </p>
+        <pre class="equation" role="img" aria-label="Key matrix with rows 3, 3 and 2, 5; plaintext vector 7, 4; the product is 33, 34, which modulo 26 is 7, 8, or H, I">K = [ 3  3 ]      P = [ 7 ]
+    [ 2  5 ]          [ 4 ]
+
+K × P = [ 33 ]  ≡  [ 7 ] = H
+        [ 34 ]     [ 8 ] = I   (mod 26)</pre>
+        <p>
+          H is 7 and E is 4, so the products are 33 and 34. Reducing modulo 26 gives 7 and 8 — H and I.
+        </p>
+        <p>
+          Decryption runs the same operation with the inverse matrix. That only works when the determinant is coprime with 26: for this key the determinant is 9, and 9 × 3 ≡ 1 (mod 26), so 3 is the modular inverse of 9 and the key can be reversed.
+        </p>
+        <p class="note">
+          Not every 2×2 matrix is a valid Hill key. If the determinant shares a factor with 26, the encryption cannot be undone.
+        </p>
+      </section>
+
+      <section>
+        <h2>What I learned</h2>
+        <ul>
+          <li><strong>Keys are mathematical objects.</strong> A Hill key is not just a password; it is a matrix with an invertibility requirement.</li>
+          <li><strong>Frequency analysis attacks structure.</strong> The Shift and Substitution ciphers leak the shape of the plaintext. Vigenère hides that shape until the keyword repeats.</li>
+          <li><strong>Modular arithmetic is a design tool.</strong> The same operation that encrypts also has to undo cleanly, which changes what counts as a valid key.</li>
+          <li><strong>Round trips are the basic test.</strong> Encrypting and then decrypting the same text is the simplest proof that a cipher is wired correctly.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>What’s next</h2>
+        <p>
+          Shift and Vigenère now run in the browser on the <a href="index.html#playground">home page</a>. Next I want to add automated round-trip tests for all six ciphers, publish the source, and compare these constructions with a modern cipher to see exactly where the old schemes fail.
+        </p>
+      </section>
+
+      <div class="article-footer">
+        <a href="index.html#playground">Try the cipher playground →</a>
+        <a href="https://github.com/saisubhashree" target="_blank" rel="noopener">More work on GitHub ↗</a>
+      </div>
+    </main>
+
+    <footer>
+      <span>© 2026 Sai Subhashree · Odisha, India</span>
+      <span><a href="index.html">Back to portfolio</a></span>
+    </footer>
+  </div>
+</body>
+</html>
